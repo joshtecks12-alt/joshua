@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JOSHUA | Lead Game Architect & UI/UX Visionary</title>
+<style>
+  @import url('https://googleapis.com');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #060607;
+    color: #f4efe6;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+    line-height: 1.75;
+  }
+
+  /* NAVBAR */
+  header {
+    position: fixed; top: 0; left: 0; width: 100%; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 16px 5%;
+    background: rgba(6, 6, 7, 0.92);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+  }
+  .logo {
+    font-family: 'Cinzel', serif;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 5px;
+    color: #ffd97d;
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.55);
+  }
+  nav ul { display: flex; list-style: none; gap: 18px; flex-wrap: wrap; }
+  nav a {
+    text-decoration: none;
+    color: #d6cbb8;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav a:hover { color: #ffd700; }
+
+  /* HERO WITH FIGHTING ANIMATION */
+  .hero {
+    position: relative;
+    height: 100vh;
+    min-height: 650px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 80px 20px 20px;
+    overflow: hidden;
+  }
+  #fight-canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at center, rgba(6,6,7,0.32) 0%, rgba(6,6,7,0.92) 100%);
+    z-index: 2;
+  }
+  .hero-content { position: relative; z-index: 3; max-width: 860px; }
+  .badge {
+    display: inline-block;
+    padding: 7px 20px;
+    border: 1px solid #d4af37;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 4px;
+    color: #ffe59e;
+    background: rgba(212, 175, 55, 0.14);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(2.5rem, 6vw, 4.8rem);
+    letter-spacing: 6px;
+    color: #ffffff;
+    text-shadow: 0 4px 30px rgba(0, 0, 0, 0.95), 0 0 28px rgba(212, 175, 55, 0.45);
+    margin-bottom: 16px;
+  }
+  .hero p {
+    font-size: 15px;
+    color: #d6cbb8;
+    margin-bottom: 32px;
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-gold {
+    padding: 14px 34px;
+    background: linear-gradient(90deg, #c69732, #f5d376);
+    color: #070605;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    box-shadow: 0 0 25px rgba(212, 175, 55, 0.45);
+  }
+  .btn-outline {
+    padding: 14px 34px;
+    border: 1px solid #d4af37;
+    color: #ffe6a3;
+    font-weight: 600;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 4px;
+    background: rgba(10, 9, 8, 0.72);
+  }
+
+  /* SECTIONS */
+  section {
+    padding: 95px 7%;
+    border-top: 1px solid rgba(212, 175, 55, 0.18);
+  }
+  .sec-title {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    letter-spacing: 4px;
+    color: #f5d78e;
+    margin-bottom: 10px;
+  }
+  .sec-sub {
+    color: #9c9283;
+    font-size: 14px;
+    margin-bottom: 44px;
+    max-width: 760px;
+  }
+
+  /* CARDS & GRIDS */
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 32px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px; }
+
+  .lux-card {
+    background: linear-gradient(155deg, #13110c, #09090b);
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    border-radius: 14px;
+    padding: 32px;
+    transition: all 0.35s ease;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.55);
+  }
+  .lux-card:hover {
+    transform: translateY(-6px);
+    border-color: #ffd700;
+    box-shadow: 0 14px 40px rgba(212, 175, 55, 0.25);
+  }
+  .card-tag {
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: #d4af37;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+    font-weight: 600;
+  }
+  .lux-card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 22px;
+    color: #fff6e0;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+  }
+  .lux-card p {
+    font-size: 14px;
+    color: #bdb3a3;
+    margin-bottom: 14px;
+  }
+
+  /* MANIFESTO ESSAY */
+  .manifesto-box {
+    background: linear-gradient(135deg, #15120c, #09090b);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 16px;
+    padding: 42px;
+  }
+  .manifesto-box h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 23px;
+    color: #ffe8ad;
+    margin-bottom: 18px;
+    letter-spacing: 2px;
+  }
+  .manifesto-box p {
+    color: #cfc5b4;
+    font-size: 15px;
+    margin-bottom: 18px;
+  }
+
+  /* 30-YEAR ROADMAP TIMELINE */
+  .timeline {
+    border-left: 2px solid #d4af37;
+    padding-left: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+  }
+  .phase {
+    position: relative;
+    background: #0d0c0f;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    padding: 26px;
+    border-radius: 12px;
+  }
+  .phase::before {
+    content: '';
+    position: absolute;
+    left: -37px;
+    top: 28px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #ffd700;
+    box-shadow: 0 0 15px #ffd700;
+  }
+  .phase-year {
+    font-family: 'Cinzel', serif;
+    font-size: 14px;
+    color: #ffd700;
+    letter-spacing: 3px;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+  .phase h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 19px;
+    color: #fff6e0;
+    margin-bottom: 10px;
+  }
+  .phase p { font-size: 14px; color: #b5ab9b; }
+
+  /* TABLES */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #0d0c0f;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+  }
+  th, td {
+    padding: 15px 18px;
+    text-align: left;
+    font-size: 13px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  th {
+    font-family: 'Cinzel', serif;
+    color: #f5d78e;
+    letter-spacing: 2px;
+    background: rgba(212, 175, 55, 0.1);
+  }
+  .rank-gold { color: #ffd700; font-weight: 700; }
+
+  /* FAQ */
+  .faq-item {
+    background: #0d0c0f;
+    border: 1px solid rgba(212, 175, 55, 0.28);
+    border-radius: 10px;
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .faq-item h4 {
+    font-family: 'Cinzel', serif;
+    color: #ffe59e;
+    font-size: 17px;
+    margin-bottom: 8px;
+  }
+  .faq-item p { color: #b8ae9e; font-size: 14px; }
+
+  /* CONTACT HUB */
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 36px;
+  }
+  .contact-card {
+    background: linear-gradient(155deg, #14110c, #09090b);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 14px;
+    padding: 34px;
+  }
+  .contact-item {
+    margin-bottom: 20px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+  }
+  .contact-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #d4af37;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .contact-value {
+    font-size: 16px;
+    color: #ffffff;
+    font-weight: 600;
+    text-decoration: none;
+    word-break: break-all;
+  }
+  .contact-value:hover { color: #ffd700; }
+
+  .contact-form { display: flex; flex-direction: column; gap: 15px; }
+  input, textarea, select {
+    width: 100%;
+    padding: 15px;
+    background: #0d0c10;
+    border: 1px solid rgba(212, 175, 55, 0.38);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: 6px;
+  }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: #ffd700; }
+  button.submit-btn {
+    padding: 16px;
+    background: linear-gradient(90deg, #c69732, #f5d376);
+    border: none;
+    color: #070605;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 34px 20px;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    color: #8f8678;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    background: #040405;
+  }
+</style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="logo">JOSHUA</div>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#manifesto">Vision</a></li>
+        <li><a href="#projects">Games & Apps</a></li>
+        <li><a href="#lore">Lore & Heroes</a></li>
+        <li><a href="#roadmap">30-Yr Roadmap</a></li>
+        <li><a href="#leaderboard">Champions</a></li>
+        <li><a href="#faq">Rules & FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- HERO WITH SWORD-CLASH ANIMATION -->
+  <section class="hero" id="home">
+    <canvas id="fight-canvas"></canvas>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="badge">Lead Game Architect &bull; UI/UX Visionary</div>
+      <h1>JOSHUA GAMING HUB</h1>
+      <p>
+        Engineering AAA-quality interactive experiences, dark-luxury product design, and cognitive worlds 
+        built to elevate human IQ, sharp reflexes, and real-world wellness.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-gold">Explore Creations</a>
+        <a href="#roadmap" class="btn-outline">30-Year Master Plan</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CREATOR MANIFESTO & VISION -->
+  <section id="manifesto">
+    <h2 class="sec-title">THE ARCHITECT'S MANIFESTO</h2>
